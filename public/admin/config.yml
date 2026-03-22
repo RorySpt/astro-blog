@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: RorySpt/astro-blog
+  branch: master
+  use_graphql: true
+
+# Local development works through `npx decap-server`.
+# Official docs note that Astro stores static admin files in `/public`,
+# and that local_backend only runs on localhost.
+local_backend: true
+
+site_url: http://36.137.23.201:8888
+display_url: http://36.137.23.201:8888
+logo_url: /avatar.gif
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+
+collections:
+  - name: blog
+    label: 博客文章
+    label_singular: 文章
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    preview_path: blog/{{slug}}
+    summary: '{{title}} - {{pubDate}}'
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text }
+      - { label: 发布时间, name: pubDate, widget: datetime, format: 'YYYY-MM-DD', time_format: false }
+      - { label: 更新时间, name: updatedDate, widget: datetime, required: false, format: 'YYYY-MM-DD', time_format: false }
+      - { label: 封面图, name: heroImage, widget: image, required: false, media_folder: 'public/uploads', public_folder: '/uploads' }
+      - { label: 正文, name: body, widget: markdown }

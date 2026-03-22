@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cms:proxy": "npx decap-server",
+    "deploy:server": "powershell -ExecutionPolicy Bypass -File scripts/deploy-server.ps1"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.2",
