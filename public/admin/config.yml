@@ -2,6 +2,8 @@ backend:
   name: github
   repo: RorySpt/astro-blog
   branch: master
+  base_url: http://36.137.23.201:9000
+  auth_endpoint: auth
   use_graphql: true
 
 # Local development works through `npx decap-server`.

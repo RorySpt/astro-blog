@@ -101,7 +101,7 @@ http://localhost:4321/admin/
 
 - 当前项目已接入 Decap 的后台静态文件和文章集合映射
 - 本地模式通过 `decap-server` 直接写当前 Git 仓库
-- 线上 GitHub 登录还需要补远程仓库和认证提供方
+- 线上 GitHub 登录依赖服务器上的 OAuth Proxy（监听 `9000`）
 
 ## 部署思路
 
